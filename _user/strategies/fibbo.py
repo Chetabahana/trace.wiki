@@ -6,7 +6,11 @@ import numpy as np  # noqa
 import pandas as pd  # noqa
 from pandas import DataFrame
 from typing import Optional, Union
-from utils.indodax_patch import *
+from utils.indodax_patch import (
+    patch_indodax_create_order,
+    patch_indodax_cancel_order,
+    patch_indodax_fetch_order,
+)
 
 from freqtrade.strategy import (
     BooleanParameter,
@@ -20,6 +24,7 @@ from freqtrade.exchange import Exchange
 from freqtrade.persistence import Trade, Order
 from freqtrade.configuration import Configuration
 from freqtrade.exceptions import OperationalException
+import freqtrade.vendor.qtpylib.indicators as qtpylib
 
 # --------------------------------
 # Add your lib to import here
@@ -27,14 +32,12 @@ import json
 import random
 import logging
 from itertools import product, chain
+from itertools import permutations
 from datetime import datetime
 from functools import reduce
 from pathlib import Path
 import talib.abstract as ta
 import pandas_ta as pd_ta
-import freqtrade.vendor.qtpylib.indicators as qtpylib
-from itertools import permutations
-
 
 # Define indicator sets (could also come from the JSON if needed)
 buy_indicators = ["BB", "ATR", "TTM", "VWAP", "MACD", "DEMA", "FIBBO", "STOCHRSI"]
